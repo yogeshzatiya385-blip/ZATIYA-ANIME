@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZATIYA ANIME</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090711;color:white;font-family:Arial}
+header{background:#170d25;padding:18px;color:#d9a5ff;font-size:25px;font-weight:bold}
+.hero{text-align:center;padding:55px 15px;background:linear-gradient(120deg,#57158b,#10091d)}
+.hero h1{font-size:36px}
+button{background:#922be8;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+section{padding:18px}
+input{width:100%;padding:13px;background:#20162b;color:white;border:1px solid #7541a0;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.card{background:#21172d;border-radius:12px;overflow:hidden;padding-bottom:10px}
+.poster{height:160px;background:linear-gradient(140deg,#57158b,#171020);display:grid;place-items:center;font-size:48px}
+.card h3,.card p{margin:10px}
+.card p{color:#c9a5ed;font-size:13px}
+video{width:100%;background:black;border-radius:10px}
+footer{text-align:center;padding:25px;color:#c9a5ed}
+</style>
+</head>
+<body>
+
+<header>⚡ ZATIYA ANIME</header>
+
+<div class="hero">
+<h1>ANIME UNIVERSE</h1>
+<p>Hindi Dubbed • Hindi Subtitles</p>
+<button onclick="document.getElementById('anime').scrollIntoView()">Explore Anime</button>
+</div>
+
+<section id="anime">
+<h2>🔥 Anime Collection</h2>
+<input id="search" placeholder="Search Anime..." oninput="showAnime()">
+<div class="grid" id="list"></div>
+</section>
+
+<section>
+<h2>🎬 Anime Video Player</h2>
+<video id="player" controls playsinline></video>
+<input id="url" placeholder="Licensed video URL">
+<br><br>
+<button onclick="playVideo()">Play Video</button>
+</section>
+
+<footer>© 2026 ZATIYA ANIME</footer>
+
+<script>
+const anime=[
+["Naruto","Action"],
+["One Piece","Adventure"],
+["Demon Slayer","Action"],
+["Solo Leveling","Fantasy"],
+["Dragon Ball","Action"],
+["Jujutsu Kaisen","Fantasy"],
+["Attack on Titan","Action"],
+["Death Note","Mystery"]
+];
+
+function showAnime(){
+const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("list").innerHTML=anime
+.filter(a=>a[0].toLowerCase().includes(q))
+.map(a=>`
+<div class="card">
+<div class="poster">🎌</div>
+<h3>${a[0]}</h3>
+<p>${a[1]}</p>
+</div>`).join("");
+}
+
+function playVideo(){
+const url=document.getElementById("url").value.trim();
+if(!/^https?:\/\//i.test(url)){
+alert("Valid video URL डालें");
+return;
+}
+const v=document.getElementById("player");
+v.src=url;
+v.load();
+v.play().catch(()=>alert("Video play नहीं हुआ"));
+}
+
+showAnime();
+</script>
+
+</body>
+</html>
